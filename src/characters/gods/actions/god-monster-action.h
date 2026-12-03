@@ -195,6 +195,7 @@ public:
     void playAppearSound();
     void playDisappearSound();
 protected:
+    bool hasPausedAction() const { return !mPausedActions.empty(); }
     void serializeFields(SaveArchive& ar) override;
 private:
     void hermesRun(const bool appear);

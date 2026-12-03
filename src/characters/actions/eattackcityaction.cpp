@@ -23,6 +23,8 @@ void eAttackCityAction::increment(const int by) {
         lookForGodAttack(by, mLookForGod, lookForGodCheck, godFightRange);
     }
 
+    // Let the duel and its result progress while soldier combat is paused.
+    if(hasPausedAction()) return GodMonsterAction::increment(by);
     eDefendAttackCityAction::increment(by);
 }
 
