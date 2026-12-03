@@ -348,6 +348,7 @@ public:
         if(!eBuilding::sAttackable(type)) return null;
         const bool target = God::sTarget(mType, type);
         if(!target) return null;
+        mBTarget = b;
         return b->centerTile();
     }
 
