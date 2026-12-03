@@ -160,6 +160,7 @@ std::vector<eTile*> agoraBuildPlaceIter(GameBoard* board, bool editorMode,
                                         eTile* const tile, bool grand,
                                         eAgoraOrientation& agoraOrientation,
                                         eCityId cid, ePlayerId pid) {
+    agoraOrientation = eAgoraOrientation::bottomRight;
     if(!tile) return {};
     {
         const int xMin = tile->x() - 2;
