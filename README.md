@@ -8,9 +8,6 @@ which forms the foundation of this project.
 Keywords: Zeus Poseidon open source remake, Zeus: Master of Olympus open source,
 Poseidon expansion remake, city builder.
 
-Visit to read install directions:
-https://github.com/MaurycyLiebner/eZeus
-
 Based on their work I have been using AI tools to code many personal UI improvements I wanted to see happen.
 
 Hotkeys, smooth map scroll, 240FPS mode etc.
@@ -23,29 +20,16 @@ Its entirely playable though, but some systems are still missing or not reproduc
 
 ## Changes
 
-- **Storage Management Enhancements**: Added an extra button to warehouses for quickly emptying contents or resetting item counts, streamlining inventory management and resource redistribution in your city.
-- **Reversible Storage Switches**: Right-clicking on storage switches now reverses their direction, allowing players to quickly adjust resource flow without rebuilding connections, improving efficiency in complex supply chains.
-- **Options Menu Improvements**: Refactored the options menu for better organization and usability, now including new settings such as adjustable game speed, option to disable mouse edge scrolling, and a scrollbar for improved navigation.
-- **Production Statistics**: Added detailed production statistics for processing buildings (winery, armory, olive press, sculpture studio, corral, hunting lodge, chariot factory), helping players monitor and optimize their industrial output for better economic management.
-- **Farm Productivity Tracking**: Introduced production statistics for farms, allowing players to track crop yields and make informed decisions about agriculture in their city.
-- **Hotkey for Watchhouses**: Added a keyboard shortcut for constructing watchhouses, speeding up city defense setup and reducing repetitive mouse clicks.
-- **Settler Spawning**: Settlers now arrive in groups of 4, matching the original game's behavior, which affects population growth pacing and city expansion strategies.
-- **Population Tab Hotkeys**: Added number keys 1-8 as hotkeys for population tabs, allowing faster navigation between different citizen groups for quicker social management.
-- **Enhanced Hotkey System**: Comprehensive keyboard shortcuts now available for various functions, including watchhouses, population tabs, and pause controls, improving overall game efficiency and accessibility.
-- **Housing Dynamics**: Houses now devolve in gradual steps when services decline, and evicted residents become homeless walkers, creating more realistic and challenging population management scenarios.
-- **Housing Stability**: Fixed an issue where fully occupied houses would randomly lose residents, stabilizing population retention and city growth.
-- **Toast Notifications**: Made most message popups non-blocking, allowing gameplay to continue uninterrupted while viewing notifications.
+The full list of changes is on the project site: https://gitterebi.github.io/Olympus/
 
 ## How To Play
 
-To play Olympus you will need original game files (Zeus: Master of Olympus base game and Poseidon expansion).
+1. Install Zeus: Master of Olympus with the Poseidon expansion. Olympus works with the English and Polish versions.
+2. Download the latest zip from the [Releases](../../releases) page.
+3. Extract the zip into your game folder. The Olympus folder must sit inside the game folder, for example `Zeus and Poseidon/Olympus-0.1.0-rc.1`. Do not copy its files over the game's own `Bin` folder.
+4. Run `Bin/Olympus.exe` from the Olympus folder.
 
-Currently only English and Polish versions are supported due to font glyphs limitations.
-
-A pre-built Windows release is available on the [Releases](../../releases) page. Download
-`Olympus-0.1.0-rc.1.zip`, extract it into your `Zeus and Poseidon` directory, and run
-`Bin/Olympus.exe`. See the bundled `README.txt` for details. Alternatively, build it yourself
-(see below).
+If Olympus.exe does not start, install the `VC_redist.x64.exe` that comes in the zip.
 
 ## How To Build on Windows
 
