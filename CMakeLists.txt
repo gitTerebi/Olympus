@@ -758,7 +758,6 @@ set(SOURCES
     src/widgets/esmallupbutton.cpp
     src/widgets/espinbox.cpp
     src/widgets/eswitchbutton.cpp
-    src/widgets/etabwidget.cpp
     src/widgets/eterraineditmenu.cpp
     src/widgets/etextscroller.cpp
     src/widgets/etilepainter.cpp
