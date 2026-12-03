@@ -217,12 +217,20 @@ footer {
       <li><a href="#about">About</a></li>
       <li><a href="#changelog">Changelog</a>
         <ol>
-          <li><a href="#dec-2026">December 2026</a></li>
-          <li><a href="#oct-2026">October 2026</a></li>
-          <li><a href="#aug-2026">August 2026</a></li>
-          <li><a href="#jul-2026">July 2026</a></li>
-          <li><a href="#jun-2026">June 2026</a></li>
-          <li><a href="#may-2026">May 2026</a></li>
+          <li><a href="#cl-controls">Controls</a></li>
+          <li><a href="#cl-interface">Interface and messages</a></li>
+          <li><a href="#cl-display">Graphics and display</a></li>
+          <li><a href="#cl-building">Building and tools</a></li>
+          <li><a href="#cl-storage">Storage and carts</a></li>
+          <li><a href="#cl-trade">Trade</a></li>
+          <li><a href="#cl-production">Production and farming</a></li>
+          <li><a href="#cl-population">Housing and population</a></li>
+          <li><a href="#cl-walkers">Culture and walkers</a></li>
+          <li><a href="#cl-gods">Gods and sanctuaries</a></li>
+          <li><a href="#cl-military">Military and invasions</a></li>
+          <li><a href="#cl-events">Rival cities and requests</a></li>
+          <li><a href="#cl-options">Saves and options</a></li>
+          <li><a href="#cl-sound">Sound</a></li>
         </ol>
       </li>
       <li><a href="#hotkeys">Default hotkeys</a></li>
@@ -241,197 +249,164 @@ footer {
 
     <section id="changelog">
       <h2>Changelog</h2>
-      <p class="lead">New features and fixes, newest first.</p>
+      <p class="lead">What Olympus changes in play, grouped by part of the game.</p>
 
-      <h3 id="dec-2026">December 2026</h3>
-      <h4>Fixed</h4>
-      <ul>
-        <li>Black marble now loads, draws and restocks on Poseidon maps.</li>
-        <li>A goods request now records which resource was asked for.</li>
-        <li>A troops request now saves its rival city, and repeating events count from their trigger date.</li>
-      </ul>
-
-      <h3 id="oct-2026">October 2026</h3>
-      <h4>Changed</h4>
-      <ul>
-        <li>The Bellerophon hall now needs tax level 4 instead of 5.</li>
-      </ul>
-      <h4>Fixed</h4>
-      <ul>
-        <li>Tax coverage now reports tax collection instead of philosophy coverage.</li>
-        <li>Houses stop taking goods when they are already full.</li>
-        <li>Hippodrome racers follow bottom-right track pieces in the right order.</li>
-        <li>Removing a warrior sanctuary also removes its soldier banners.</li>
-        <li>The appeal map is ready as soon as a game opens.</li>
-      </ul>
-
-      <h3 id="aug-2026">August 2026</h3>
-      <h4>Changed</h4>
-      <ul>
-        <li>The trade build menu has a cleaner layout.</li>
-        <li>Heroes who are abroad stay visible in the enlist dialog.</li>
-      </ul>
-      <h4>Fixed</h4>
-      <ul>
-        <li>Trireme enlistment and the naval panels work again.</li>
-        <li>The army enlistment dialog no longer shows an out-of-date state.</li>
-      </ul>
-
-      <h3 id="jul-2026">July 2026</h3>
-      <h4>Added</h4>
-      <ul>
-        <li>Triremes can be built.</li>
-        <li>Wharves can be copied with the copy building hotkey.</li>
-        <li>Build buttons scale with the interface size.</li>
-      </ul>
-      <h4>Changed</h4>
-      <ul>
-        <li>God blessings now match the original game.</li>
-        <li>Interface graphics are drawn with smooth filtering.</li>
-      </ul>
-      <h4>Fixed</h4>
-      <ul>
-        <li>God portraits no longer show garbled images.</li>
-        <li>The altar sacrifice overlay is mirrored correctly when a sanctuary is rotated.</li>
-        <li>The storage yard overlay and carts next to temples draw in the right order.</li>
-        <li>Carts no longer get stuck at olive arbors.</li>
-        <li>Opening the trading post info panel no longer crashes the game.</li>
-        <li>The house info panel and population labels have the right size.</li>
-      </ul>
-
-      <h3 id="jun-2026">June 2026</h3>
-      <h4>Added</h4>
-      <ul>
-        <li>A new DirectX 11 display pipeline with window, borderless and fullscreen modes.</li>
-        <li>Upscale filters for the whole picture: xBRZ, ScaleHQ, ScaleNx, Eagle and xSaI, with nearest, linear, Hermite, cubic and Lanczos resampling.</li>
-        <li>The interface scale can be set separately from the screen resolution.</li>
-        <li>The resolution list is split by aspect ratio, and the city view fills any window size.</li>
-        <li>A compass on the city map.</li>
-        <li>You can pray at temples.</li>
-        <li>God minions attack invaders.</li>
-        <li>Temples show a preview while you place them, and can be rotated.</li>
-        <li>Event buttons appear in the message history.</li>
-        <li>The hydra fires a blue bolt, and destroyed buildings leave puffs of dust.</li>
-      </ul>
-      <h4>Changed</h4>
-      <ul>
-        <li>Frame pacing is smoother, and the interface does less work each frame.</li>
-        <li>Changing the resolution reloads the interface in place and keeps a maximised window maximised.</li>
-        <li>Combat uses dice rolls, and the chance to conquer a city uses dice rolls in the style of Civilization.</li>
-        <li>Invading troops gather visibly before they march.</li>
-        <li>Tributes are paid into the trading post.</li>
-        <li>Culture timing matches the original game: culture is checked every 64 days, and culture delays are counted in days.</li>
-        <li>A new building waits 6 days before workers fill it, as in the original game.</li>
-        <li>Horses stay inside their ranch enclosures, and vendors stay inside their shops.</li>
-        <li>Walkers heading to a destination find a new route if their way is blocked.</li>
-        <li>Carts turn back if their road is destroyed.</li>
-        <li>Houses in the overlay views are drawn at 33% opacity so the data is easier to read.</li>
-        <li>The repair tool restores building health, resets fire and collapse risk, and its fee scales with difficulty.</li>
-        <li>Immigration stops during a war.</li>
-        <li>Notifications stay on screen for 14 game days.</li>
-        <li>Agora carts start from road tiles.</li>
-        <li>Text is read directly from the game's .eng files.</li>
-        <li>Event popups are centred on the screen.</li>
-      </ul>
-      <h4>Fixed</h4>
-      <ul>
-        <li>Receiving a tribute no longer shows two message boxes, and the postpone and decline buttons work.</li>
-        <li>Long sanctuary temples and other long buildings draw correctly.</li>
-        <li>The world map scales with the window.</li>
-        <li>Zooming no longer lets the camera scroll past the map edge.</li>
-        <li>Elite housing uses the right requirements to evolve.</li>
-        <li>The glow around gods draws correctly.</li>
-      </ul>
-
-      <h3 id="may-2026">May 2026</h3>
-      <h4>Controls and interface</h4>
+      <h3 id="cl-controls">Controls</h3>
       <ul>
         <li>Hotkeys for most actions, with a hotkey menu to change them. See <a href="#hotkeys">Default hotkeys</a>.</li>
         <li>The map scrolls with the keyboard at an adjustable speed, or by dragging with the right mouse button.</li>
         <li>An option turns off scrolling at the screen edge.</li>
-        <li>The city view can be zoomed, and mouse wheel zoom is faster.</li>
+        <li>The city view can be zoomed, and mouse wheel zoom is faster. Zooming no longer lets the camera scroll past the map edge.</li>
+        <li>Four map positions can be saved and jumped back to.</li>
         <li>Undo for building, with its own hotkey.</li>
-        <li>Popups that need no answer appear as notifications that do not pause the game. They queue up, and you can read them again in the message history.</li>
+        <li>Dragging with the mouse sets the facing of army units.</li>
+        <li>Number spinners repeat while you hold the button.</li>
+        <li>Popups close when you release the mouse button, like the info box.</li>
+      </ul>
+
+      <h3 id="cl-interface">Interface and messages</h3>
+      <ul>
+        <li>Popups that need no answer appear as notifications that do not pause the game. They queue up and stay for 14 game days.</li>
+        <li>The message history keeps every message, including event buttons, in a scrollable list.</li>
+        <li>You can choose which events still open a popup: invasions, requests, tributes and troops.</li>
         <li>Tooltips across the interface, including on army units.</li>
         <li>The top bar shows unemployment.</li>
-        <li>Clicking a building shows its walkers' paths and roaming range. Clicking a delivery walker highlights it, and culture walkers show their destination and path in green.</li>
-        <li>Dragging with the mouse sets the facing of army units.</li>
-        <li>The main menu has a Continue button, and campaigns are listed in Zeus, Poseidon and other groups.</li>
+        <li>The tile under the mouse is highlighted, and tile picking follows the diamond tile shape.</li>
         <li>The minimap can be resized.</li>
-        <li>The tile under the mouse is highlighted, and tile picking uses the diamond tile shape.</li>
-        <li>Number spinners repeat while you hold the button.</li>
-        <li>The difficulty can be changed during a game.</li>
+        <li>The game pauses while a menu is open.</li>
+        <li>The main menu has a Continue button, and campaigns are listed in Zeus, Poseidon and other groups.</li>
+        <li>Event popups are centred on the screen.</li>
+        <li>The trade build menu has a cleaner layout.</li>
+        <li>The house info panel, population labels and build buttons size correctly at every interface scale.</li>
+        <li>Opening the trading post info panel no longer crashes the game.</li>
       </ul>
-      <h4>Building and tools</h4>
+
+      <h3 id="cl-display">Graphics and display</h3>
       <ul>
-        <li>A repair tool fixes damaged buildings for a fee.</li>
+        <li>Window, borderless and fullscreen modes.</li>
+        <li>Upscale filters for the whole picture: xBRZ, ScaleHQ, ScaleNx, Eagle and xSaI, with nearest, linear, Hermite, cubic and Lanczos resampling.</li>
+        <li>The interface scale is set separately from the screen resolution, and the resolution list is split by aspect ratio.</li>
+        <li>The city view and world map fill any window size.</li>
+        <li>Changing the resolution takes effect at once and keeps a maximised window maximised.</li>
+        <li>The game draws smoothly at high frame rates, while animations keep their original speed.</li>
+        <li>A compass on the city map.</li>
+        <li>Houses in the overlay views are drawn at 33% opacity so the data is easier to read.</li>
+        <li>God portraits, god glows, long temples and the altar sacrifice overlay draw correctly.</li>
+      </ul>
+
+      <h3 id="cl-building">Building and tools</h3>
+      <ul>
+        <li>A repair tool fixes damaged buildings. It restores building health, resets fire and collapse risk, and its fee scales with difficulty.</li>
         <li>Stamps: save a block of buildings as a stamp, manage them in the stamp manager, and place them again. The release ships with a set of ready-made stamps.</li>
-        <li>The road tool places roads in an L shape locked to the map axes, and the colonnade tool uses the same placement.</li>
+        <li>The road tool places roads in an L shape locked to the map axes, and the colonnade tool works the same way.</li>
         <li>Roads can be built on tiles where walkers are standing.</li>
         <li>Decorations show their area of effect while you place them.</li>
+        <li>Temples show a preview while you place them, and can be rotated.</li>
         <li>House plots stay where you put them instead of shifting.</li>
         <li>Right-clicking exits every build mode in the same way.</li>
-        <li>Watchmen cover a 5 by 5 area.</li>
+        <li>Triremes can be built, and wharves can be copied with the copy building hotkey.</li>
       </ul>
-      <h4>Storage, carts and trade</h4>
+
+      <h3 id="cl-storage">Storage and carts</h3>
       <ul>
         <li>Warehouses have a button to empty their contents or reset item counts.</li>
         <li>Right-clicking a storage switch reverses its direction.</li>
-        <li>Goods can be deleted from storage.</li>
+        <li>Goods can be deleted from storage, and clicking a resource icon stockpiles it.</li>
         <li>Storage counts go from 8 to 32 and wrap around.</li>
-        <li>Clicking a resource icon stockpiles that resource.</li>
-        <li>Clicking an export count sets the trading post's storage limit to match.</li>
-        <li>Traders and trade buildings show what they buy and sell.</li>
-        <li>Trading posts can take goods from warehouses that are set to get them.</li>
         <li>The cart info page shows what a cart carries and how much.</li>
-        <li>Carts wait outside a building for space before going home.</li>
+        <li>Delivery carts must use roads, wait outside a building for space before going home, and turn back if their road is destroyed.</li>
         <li>Carts that collect goods use roads first and then go off-road, share orders between storehouses in turn, and respect storage limits.</li>
-        <li>Delivery carts must use roads.</li>
         <li>Raw materials can be delivered straight to workshops.</li>
-        <li>New gameplay options: double cart capacity, agoras take from trading posts, and new storage accepts nothing by default.</li>
+        <li>Carts no longer get stuck at olive arbors.</li>
+        <li>Options for double cart capacity, and for new storage that accepts nothing by default.</li>
       </ul>
-      <h4>Production and farming</h4>
+
+      <h3 id="cl-trade">Trade</h3>
+      <ul>
+        <li>Traders and trade buildings show what they buy and sell.</li>
+        <li>Clicking an export count sets the trading post's storage limit to match.</li>
+        <li>Trading posts can take goods from warehouses that are set to get them.</li>
+        <li>Tributes are paid into the trading post.</li>
+        <li>An option lets agoras take goods from trading posts, and agora carts start from road tiles.</li>
+      </ul>
+
+      <h3 id="cl-production">Production and farming</h3>
       <ul>
         <li>Every producer and farm shows production statistics and an efficiency percentage.</li>
-        <li>Producers and trade buildings explain their employment state.</li>
-        <li>Sheep can be built on any tile, are sheared, and fleece carts carry one unit each, as in the original game.</li>
+        <li>Producers and trade buildings explain why they are short of workers.</li>
+        <li>Sheep can be built on any tile and are sheared, and fleece carts carry one unit each, as in the original game.</li>
         <li>Grape and orange growers, and growers can pick partial loads.</li>
         <li>Olive growers work like in the original game, and trees show when they are ripe.</li>
-        <li>The olive press shows its stock of raw olives and has idle animations.</li>
+        <li>The olive press shows its stock of raw olives.</li>
         <li>Wheat farms play the right animation on each tile, and crops take the right time to grow.</li>
+        <li>Black marble loads, draws and restocks on Poseidon maps.</li>
       </ul>
-      <h4>Housing and population</h4>
+
+      <h3 id="cl-population">Housing and population</h3>
       <ul>
         <li>Houses devolve one step at a time when services decline, and evicted residents become homeless walkers.</li>
-        <li>Fully occupied houses no longer lose residents at random.</li>
+        <li>Fully occupied houses no longer lose residents at random, and houses stop taking goods when they are already full.</li>
+        <li>Elite housing uses the right requirements to evolve.</li>
         <li>Settlers arrive in groups of 4, and respawn if they are killed.</li>
-        <li>High unemployment slows immigration.</li>
-        <li>Culture buildings send walkers out like in the original game, and patrollers spawn according to the building's employment.</li>
-        <li>Population, desirability, culture and tax values come from the original game's model data.</li>
+        <li>High unemployment slows immigration, and immigration stops during a war.</li>
+        <li>A new building waits 6 days before workers fill it, as in the original game.</li>
+        <li>Population, desirability, culture and tax values match the original game.</li>
+        <li>Tax coverage reports tax collection instead of philosophy coverage.</li>
+        <li>The appeal map is ready as soon as a game opens.</li>
       </ul>
-      <h4>Military and invasions</h4>
+
+      <h3 id="cl-walkers">Culture and walkers</h3>
       <ul>
-        <li>Invasions start from year 2, and only hostile cities invade.</li>
-        <li>Bribes delay an invasion, and there is a cooldown between invasions.</li>
-        <li>Rival cities send messages when their attitude to you changes.</li>
-        <li>Invaders march back and leave the map when an invasion ends, and raiders walk off the map.</li>
-        <li>Armies move and fight in formation.</li>
+        <li>Culture buildings send out walkers like in the original game, and culture is checked every 64 days.</li>
+        <li>Patrollers spawn according to the building's employment level.</li>
+        <li>Clicking a building shows its walkers' paths and roaming range. Clicking a delivery walker highlights it, and culture walkers show their destination and path in green.</li>
+        <li>Walkers heading to a destination find a new route if their way is blocked.</li>
+        <li>Watchmen cover a 5 by 5 area.</li>
+        <li>Horses stay inside their ranch enclosures, and vendors stay inside their shops.</li>
+        <li>Hippodrome racers follow the bottom-right track pieces in the right order.</li>
+      </ul>
+
+      <h3 id="cl-gods">Gods and sanctuaries</h3>
+      <ul>
+        <li>You can pray at temples.</li>
+        <li>God blessings match the original game.</li>
+        <li>God minions attack invaders.</li>
+        <li>Removing a warrior sanctuary also removes its soldier banners.</li>
+        <li>The Bellerophon hall needs tax level 4 instead of 5.</li>
+      </ul>
+
+      <h3 id="cl-military">Military and invasions</h3>
+      <ul>
+        <li>Invasions start from year 2, only hostile cities invade, and there is a cooldown between invasions.</li>
+        <li>Bribes delay an invasion.</li>
+        <li>Invading troops gather visibly before they march, and march back and leave the map when the invasion ends. Raiders walk off the map.</li>
+        <li>Combat uses dice rolls, and the chance to conquer a city uses dice rolls in the style of Civilization.</li>
+        <li>Armies move and fight in formation, and soldiers stay within 8 tiles of their banner.</li>
         <li>Missile units disengage when the general calls a defensive stance, and rabble stay back instead of charging.</li>
-        <li>Soldiers stay within 8 tiles of their banner, and placing a banner on the palace sends soldiers home.</li>
+        <li>Placing a banner on the palace sends soldiers home.</li>
         <li>Player soldiers scale with difficulty.</li>
-        <li>Monsters attack buildings and people, and wolves break walls and fight rabble.</li>
-        <li>Buildings damaged below 50% can catch fire.</li>
         <li>Defensive towers.</li>
+        <li>Monsters attack buildings and people, the hydra fires a blue bolt, and wolves break walls and fight rabble.</li>
+        <li>Buildings damaged below 50% can catch fire, and destroyed buildings leave puffs of dust.</li>
+        <li>Heroes who are abroad stay visible in the enlist dialog, and trireme enlistment works.</li>
       </ul>
-      <h4>Saves and options</h4>
+
+      <h3 id="cl-events">Rival cities and requests</h3>
       <ul>
-        <li>A new save format.</li>
+        <li>Rival cities send messages when their attitude to you changes.</li>
+        <li>Requests show how much of the asked-for goods your city has in stock.</li>
+        <li>Receiving a tribute shows one message box, and you can postpone or decline it.</li>
+        <li>A goods request remembers which resource was asked for, and a troops request remembers its rival city.</li>
+      </ul>
+
+      <h3 id="cl-options">Saves and options</h3>
+      <ul>
         <li>Yearly autosaves, which can be turned off.</li>
         <li>The options menu is reachable from the main menu, has a scrollbar, and includes graphics, sound and game speed settings.</li>
-        <li>You can choose which events show a popup: invasions, requests, tributes and troops.</li>
-        <li>The game pauses while a menu is open.</li>
+        <li>The difficulty can be changed during a game.</li>
       </ul>
-      <h4>Sound</h4>
+
+      <h3 id="cl-sound">Sound</h3>
       <ul>
         <li>Separate volume sliders for music, voices, events and ambience.</li>
         <li>Ambient sound plays in the style of Augustus, so cities are no longer quiet, and missing environment sounds are added.</li>
