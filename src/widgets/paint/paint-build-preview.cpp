@@ -255,6 +255,14 @@ void GameWidget::paintBuildPreview(
 
     if (mLeftPressed)
     {
+        const auto drawBuildTile = [&](const eTile& tile,
+                                       const std::shared_ptr<Texture>& tex) {
+            double drawX;
+            double drawY;
+            drawXY(tile.x(), tile.y(), drawX, drawY, 1, 1, tile.altitude());
+            tp.drawTexture(drawX, drawY, tex, Alignment::top);
+        };
+
         if (mode == eBuildingMode::vine ||
             mode == eBuildingMode::oliveTree ||
             mode == eBuildingMode::orangeTree)
@@ -284,18 +292,10 @@ void GameWidget::paintBuildPreview(
             {
                 for (int y = sMinY; y <= sMaxY; y++)
                 {
-                    double drawX;
-                    double drawY;
-                    const auto t = mBoard->tile(x, y);
-                    if (!t)
+                    if (!mBoard->canBuild(x, y, 1, 1, mEditorMode,
+                                          mViewedCityId, ppid, true, true))
                         continue;
-                    if (t->terrain() != eTerrain::fertile)
-                        continue;
-                    if (t->underBuilding())
-                        continue;
-                    const int altitude = t->altitude();
-                    drawXY(x, y, drawX, drawY, 1, 1, altitude);
-                    tp.drawTexture(drawX, drawY, tex, Alignment::top);
+                    drawBuildTile(*mBoard->tile(x, y), tex);
 
                     buildCount++;
                 }
@@ -345,21 +345,15 @@ void GameWidget::paintBuildPreview(
             int buildH = 0;
 
             const auto &tex = trrTexs.fBuildingBase;
+            const bool flat = mode != eBuildingMode::wall;
             for (int x = sMinX; x <= sMaxX; x++)
             {
                 for (int y = sMinY; y <= sMaxY; y++)
                 {
-                    double drawX;
-                    double drawY;
+                    if (!mBoard->canBuild(x, y, 1, 1, mEditorMode,
+                                          mViewedCityId, ppid, false, flat))
+                        continue;
                     const auto t = mBoard->tile(x, y);
-                    if (!t)
-                        continue;
-                    const auto terr = t->terrain();
-                    const bool b = static_cast<bool>(terr & eTerrain::buildable);
-                    if (!b)
-                        continue;
-                    if (t->underBuilding())
-                        continue;
                     if (mode == eBuildingMode::avenue)
                     {
                         const bool hr = canBuildAvenue(t, mViewedCityId, ppid,
@@ -367,9 +361,7 @@ void GameWidget::paintBuildPreview(
                         if (!hr)
                             continue;
                     }
-                    const int altitude = t->altitude();
-                    drawXY(x, y, drawX, drawY, 1, 1, altitude);
-                    tp.drawTexture(drawX, drawY, tex, Alignment::top);
+                    drawBuildTile(*t, tex);
 
                     buildW = 1 + std::max(buildW, std::abs(mHoverTX - t->x()));
                     buildH = 1 + std::max(buildH, std::abs(mHoverTY - t->y()));
@@ -387,17 +379,11 @@ void GameWidget::paintBuildPreview(
                         mPressedTX, mPressedTY, mHoverTX, mHoverTY);
             for (const auto &rect : rects)
             {
-                double drawX;
-                double drawY;
-                const auto t = mBoard->tile(rect.fX, rect.fY);
-                if (!t)
-                    continue;
-                const int altitude = t->altitude();
-                drawXY(rect.fX, rect.fY, drawX, drawY, 1, 1, altitude);
-                tp.drawTexture(drawX, drawY, tex, Alignment::top);
-                tp.drawTexture(drawX + 1, drawY, tex, Alignment::top);
-                tp.drawTexture(drawX, drawY + 1, tex, Alignment::top);
-                tp.drawTexture(drawX + 1, drawY + 1, tex, Alignment::top);
+                for (int dy = 0; dy < rect.fH; dy++) {
+                    for (int dx = 0; dx < rect.fW; dx++) {
+                        drawBuildTile(*mBoard->tile(rect.fX + dx, rect.fY + dy), tex);
+                    }
+                }
             }
 
             const auto bounds = commonHousingBuildBounds(rects);
