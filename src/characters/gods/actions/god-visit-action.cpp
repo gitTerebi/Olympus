@@ -8,13 +8,20 @@ GodVisitAction::GodVisitAction(eCharacter* const c) :
     eGodAction(c, eCharActionType::godVisitAction) {}
 
 void GodVisitAction::increment(const int by) {
-    const int attackPeriod = Numbers::sGodVisitSoldierAttackPeriod;
-    const int attackRange = Numbers::sGodVisitSoldierAttackRange;
-    const int blessPeriod = Numbers::sGodVisitBlessPeriod;
-    const int blessRange = Numbers::sGodVisitBlessRange;
+    const int godFightPeriod = 1000;
+    const int godFightRange = Numbers::sGodAttackGodFightRange;
+    if(!lookForGodAttack(by, mLookForGod, godFightPeriod, godFightRange)) {
+        const int attackPeriod = Numbers::sGodVisitSoldierAttackPeriod;
+        const int attackRange = Numbers::sGodVisitSoldierAttackRange;
+        const int blessPeriod = Numbers::sGodVisitBlessPeriod;
+        const int blessRange = Numbers::sGodVisitBlessRange;
 
-    bool r = lookForTargetedBlessCurse(by, mLookForBless, blessPeriod, blessRange, 1);
-    if(!r) lookForSoldierAttack(by, mLookForSoldierAttack, attackPeriod, attackRange);
+        const bool blessed = lookForTargetedBlessCurse(by, mLookForBless,
+                                                      blessPeriod, blessRange, 1);
+        if(!blessed) {
+            lookForSoldierAttack(by, mLookForSoldierAttack, attackPeriod, attackRange);
+        }
+    }
 
     eGodAction::increment(by);
 }
@@ -70,4 +77,5 @@ void GodVisitAction::serializeFields(SaveArchive& ar) {
     ar.field("stage", mStage);
     ar.field("lookForBless", mLookForBless);
     ar.field("lookForSoldierAttack", mLookForSoldierAttack);
+    ar.field("lookForGod", mLookForGod, 0);
 }
