@@ -713,7 +713,6 @@ SOURCES += \
         widgets/esmallupbutton.cpp \
         widgets/espinbox.cpp \
         widgets/eswitchbutton.cpp \
-        widgets/etabwidget.cpp \
         widgets/eterraineditmenu.cpp \
         widgets/etextscroller.cpp \
         widgets/etilepainter.cpp \
@@ -1840,7 +1839,6 @@ HEADERS += \
     widgets/esmallupbutton.h \
     widgets/espinbox.h \
     widgets/eswitchbutton.h \
-    widgets/etabwidget.h \
     widgets/eterraineditmenu.h \
     widgets/etextscroller.h \
     widgets/etilepainter.h \
