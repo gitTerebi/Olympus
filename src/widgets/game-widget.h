@@ -456,7 +456,6 @@ private:
 
     void setArmyMenuVisible(const bool v);
 
-    void scheduleConnectedTerrainUpdate(eTile* const startTile);
     void updateTerrainTextures(eTile* const tile,
                                const TerrainTextures& trrTexs,
                                const BuildingTextures& builTexs);

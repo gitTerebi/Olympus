@@ -697,7 +697,6 @@ set(SOURCES
     src/widgets/paint/selected-tiles.cpp
     src/widgets/paint/paint-stamp-preview.cpp
     src/widgets/paint/patrol-path-data.cpp
-    src/widgets/paint/schedule-connected-terrain-update.cpp
     src/widgets/paint/set-army-menu-visible.cpp
     src/widgets/paint/update-terrain-textures.cpp
     src/widgets/repair.cpp
