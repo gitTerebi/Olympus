@@ -331,6 +331,8 @@ void BoardCity::updateCoverage() {
     int totalHygiene = 0;
     int totalMaintanance = 0;
     for(const auto b : mTimedBuildings) {
+        totalBuildings++;
+        totalMaintanance += b->maintenance();
         if(const auto h = dynamic_cast<eHouseBase*>(b)) {
             const int p = h->people();
             if(h->athletesScholars() > 0) {
@@ -353,8 +355,6 @@ void BoardCity::updateCoverage() {
             }
             totalPeople += p;
         }
-        totalBuildings++;
-        totalMaintanance += b->maintenance();
     }
     if(totalPeople <= 0) {
         mAthleticsCoverage = 0;
