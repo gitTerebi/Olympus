@@ -777,13 +777,16 @@ void GameBoard::eMarbleTiles::add(eTile *const tile)
 
 void GameBoard::eMarbleTiles::addWithNeighbours(eTile *const tile)
 {
+    const auto groupTerr = tile->terrain();
     for (int x = -1; x <= 1; x++)
     {
         for (int y = -1; y <= 1; y++)
         {
             const auto n = tile->tileRel<eTile>(x, y);
+            if (!n)
+                return;
             const auto terr = n->terrain();
-            if (terr != eTerrain::marble)
+            if (terr != groupTerr)
                 return;
             const bool c = contains(n);
             if (c)
@@ -843,7 +846,7 @@ void GameBoard::updateMarbleTiles()
 
 void GameBoard::restockBlackMarbleTiles()
 {
-    for (const auto &mt : mMarbleTiles)
+    for (const auto &mt : mBlackMarbleTiles)
     {
         mt.restock();
     }

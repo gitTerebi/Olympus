@@ -714,6 +714,10 @@ std::shared_ptr<Texture> TileToTexture::get(eTile* const tile,
     case eTerrain::marble: {
         return MarbleTile::get(tile, textures, dir);
     } break;
+    case eTerrain::blackMarble: {
+        GameTextures::loadBlackMarble();
+        return MarbleTile::get(tile, textures, dir, true);
+    } break;
 
     case eTerrain::dryBased:
         break;

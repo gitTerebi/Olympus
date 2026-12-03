@@ -1219,6 +1219,13 @@ void GameTextures::loadTimberMill() {
     });
 }
 
+void GameTextures::loadBlackMarbleWorkshop() {
+    loadTexture([](const int i) {
+        auto& c = sBuildingTextures[i];
+        c.loadBlackMarbleWorkshop();
+    });
+}
+
 void GameTextures::loadMasonryShop() {
     loadTexture([](const int i) {
         auto& c = sBuildingTextures[i];
@@ -2029,6 +2036,13 @@ void GameTextures::loadPoseidonTrees() {
     loadTexture([](const int i) {
         auto& c = sTerrainTextures[i];
         c.loadPoseidonTrees();
+    });
+}
+
+void GameTextures::loadBlackMarble() {
+    loadTexture([](const int i) {
+        auto& c = sTerrainTextures[i];
+        c.loadBlackMarble();
     });
 }
 

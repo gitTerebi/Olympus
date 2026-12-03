@@ -2029,6 +2029,7 @@ bool GameWidget::buildModeAt(const eBuildingMode mode,
             mBoard->updateTerritoryBorders();
         }
         mBoard->updateMarbleTiles();
+        mBoard->updateBlackMarbleTiles();
         mBoard->scheduleTerrainUpdate();
     }
     if(r) {

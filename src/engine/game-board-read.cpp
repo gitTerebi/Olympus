@@ -382,6 +382,7 @@ void GameBoard::serialize(SaveArchive& ar) {
 
     if(ar.reading()) {
         updateMarbleTiles();
+        updateBlackMarbleTiles();
         updateTerritoryBorders();
         mTimedBuildings.clear();
         for(const auto b : mAllBuildings) {

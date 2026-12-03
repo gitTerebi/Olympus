@@ -22,7 +22,7 @@ eBlackMarbleWorkshop::eBlackMarbleWorkshop(GameBoard& board, const eCityId cid) 
                              eBuildingType::blackMarbleWorkshop,
                              eHasResourceObject::sCreate(eHasResourceObjectType::blackMarble),
                              2, 2, 15, eResourceType::blackMarble, cid) {
-    GameTextures::loadMasonryShop();
+    GameTextures::loadBlackMarbleWorkshop();
     setAddResource(false);
     setRawInc(8);
     setRawCountCollect(0);
@@ -35,8 +35,8 @@ eBlackMarbleWorkshop::getOverlays(const eTileSize size) const {
     const auto& btexs = GameTextures::buildings()[sizeId];
     const int t = textureTime();
     const int rc = rawCount();
-    if(rc) {
-        const auto& stones = btexs.fBlackMarbleWorkshopStones;
+    const auto& stones = btexs.fBlackMarbleWorkshopStones;
+    if(rc && stones.size() > 0) {
         const int sid = std::clamp(8 - rc, 0, stones.size());
 
         Overlay& o = os.emplace_back();

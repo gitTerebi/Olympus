@@ -25,6 +25,7 @@ enum class eTerrainEditMode {
     silver = static_cast<int>(eTerrain::silver),
     orichalc = static_cast<int>(eTerrain::orichalc),
     tallStones = static_cast<int>(eTerrain::tallStones),
+    blackMarble = static_cast<int>(eTerrain::blackMarble),
     marble = static_cast<int>(eTerrain::marble),
 
     none,
