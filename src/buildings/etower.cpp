@@ -213,7 +213,7 @@ void eTower::timeChanged(const int by)
                     const auto &chars = t->characters();
                     for (const auto &cc : chars)
                     {
-                        if (!cc->isFighter())
+                        if (!cc->isFighter() && cc->type() != eCharacterType::wolf)
                             continue;
                         const auto cctid = cc->teamId();
                         if (!eTeamIdHelpers::isEnemy(cctid, tid))
