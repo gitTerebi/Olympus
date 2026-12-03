@@ -1,16 +1,16 @@
 ﻿#include "esickdisgruntledaction.h"
 
 #include "../echaracter.h"
-#include "buildings/small-house.h"
+#include "buildings/ehousebase.h"
 #include "epatrolmoveaction.h"
 #include "move-around-action.h"
 #include "fileIO/save-archive.h"
 
 eSickDisgruntledAction::eSickDisgruntledAction(eCharacter* const c,
-                                               SmallHouse* const ch) :
-    eActionWithComeback(c, ch ? ch->centerTile() : nullptr,
+                                             eHouseBase* const house) :
+    eActionWithComeback(c, house ? house->centerTile() : nullptr,
                         eCharActionType::sickDisgruntledAction),
-    mBuilding(ch) {
+    mBuilding(house) {
     setFinishOnComeback(true);
 }
 
@@ -77,5 +77,6 @@ void eSickDisgruntledAction::patrol() {
 
 void eSickDisgruntledAction::goBackDecision(const stdsptr<WalkableObject>& w) {
     mStage = eSickDisgruntledActionStage::goingBack;
-    goBack(mBuilding, w);
+    if(mBuilding) goBack(mBuilding.get(), w);
+    else setState(eCharacterActionState::finished);
 }

@@ -2,7 +2,9 @@
 #define EELITEHOUSING_H
 
 #include "ehousebase.h"
+#include "pointers/estdpointer.h"
 
+class eEliteCitizen;
 class TextureCollection;
 
 class SaveArchive;
@@ -10,6 +12,7 @@ class SaveArchive;
 class EliteHousing : public eHouseBase {
 public:
     EliteHousing(GameBoard& board, const eCityId cid);
+    ~EliteHousing() override;
 
     std::shared_ptr<Texture>
     getTexture(const eTileSize) const override { return nullptr; }
@@ -63,12 +66,16 @@ private:
             const eTileSize size) const;
 
     void updateLevel();
+    void spawnNoble();
 
     int mUpdateLevel = 0;
 
     int mWine = 0;
     int mArms = 0;
     int mHorses = 0;
+
+    stdptr<eEliteCitizen> mPatrollingNoble;
+    int mNobleSpawnTime = 0;
 };
 
 #endif // EELITEHOUSING_H
