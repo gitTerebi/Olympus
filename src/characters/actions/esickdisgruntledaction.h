@@ -3,7 +3,7 @@
 
 #include "eactionwithcomeback.h"
 
-class SmallHouse;
+class eHouseBase;
 class SaveArchive;
 
 enum class eSickDisgruntledActionStage {
@@ -13,7 +13,7 @@ enum class eSickDisgruntledActionStage {
 class eSickDisgruntledAction : public eActionWithComeback {
 public:
     eSickDisgruntledAction(eCharacter* const c,
-                           SmallHouse* const ch);
+                           eHouseBase* const house);
 
     bool decide() override;
 protected:
@@ -23,7 +23,7 @@ protected:
     void goBackDecision(const stdsptr<WalkableObject>& w =
                             WalkableObject::sCreateRoadAvenue());
 
-    SmallHouse* mBuilding = nullptr;
+    stdptr<eHouseBase> mBuilding;
 
     bool mGoBackNext = false;
     eSickDisgruntledActionStage mStage = eSickDisgruntledActionStage::idle;

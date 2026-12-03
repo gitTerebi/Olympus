@@ -11,7 +11,9 @@
 #include "numbers.h"
 #include "buildings/epalace.h"
 
+#include "characters/eelitecitizen.h"
 #include "characters/ehomeless.h"
+#include "characters/actions/esickdisgruntledaction.h"
 #include "characters/actions/esettleraction.h"
 
 static std::vector<int> sEliteCapacity(GameBoard& board, const eCityId cid) {
@@ -30,6 +32,10 @@ EliteHousing::EliteHousing(GameBoard& board,
                              const eCityId cid) :
     eHouseBase(board, eBuildingType::eliteHousing,
                4, 4, sEliteCapacity(board, cid), cid) {}
+
+EliteHousing::~EliteHousing() {
+    if(mPatrollingNoble) mPatrollingNoble->kill();
+}
 
 eTextureSpace EliteHousing::getTextureSpace(
         const int tx, const int ty,
@@ -230,7 +236,24 @@ int EliteHousing::provide(const eProvide p, const int n) {
     return add;
 }
 
+void EliteHousing::spawnNoble() {
+    const auto roads = surroundingRoad(false, true);
+    if(roads.empty()) return;
+    const auto noble = e::make_shared<eEliteCitizen>(getBoard());
+    noble->setBothCityIds(cityId());
+    noble->changeTile(roads[Rand::rand() % roads.size()]);
+    noble->setAction(e::make_shared<eSickDisgruntledAction>(noble.get(), this));
+    mPatrollingNoble = noble.get();
+}
+
 void EliteHousing::timeChanged(const int by) {
+    if(mPeople > 0 && !mPatrollingNoble) {
+        mNobleSpawnTime += by;
+        if(mNobleSpawnTime >= Numbers::sPatrolWalkerSpawnCooldown) {
+            mNobleSpawnTime = 0;
+            spawnNoble();
+        }
+    }
     const int lupdate = 1000;
     if(mUpdateLevel > lupdate) {
         mUpdateLevel -= lupdate;
@@ -315,6 +338,9 @@ void EliteHousing::serializeFields(SaveArchive& ar) {
     ar.field("wine", mWine);
     ar.field("arms", mArms);
     ar.field("horses", mHorses);
+    if(ar.field("nobleSpawnTime", mNobleSpawnTime)) {
+        ar.characterAsField("patrollingNoble", &getBoard(), mPatrollingNoble);
+    }
 }
 
 std::string EliteHousing::sName(const int level) {
