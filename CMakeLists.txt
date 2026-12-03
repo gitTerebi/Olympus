@@ -611,7 +611,6 @@ set(SOURCES
     src/widgets/eoptionsdata.cpp
     src/widgets/eacceptbutton.cpp
     src/widgets/eactionlistwidget.cpp
-    src/widgets/eeventtimewidget.cpp
     src/widgets/earmymenu.cpp
      src/widgets/ebasicbutton.cpp
      src/widgets/ebitmapwidget.cpp
