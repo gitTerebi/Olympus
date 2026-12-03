@@ -18,9 +18,9 @@ Many functions and features still need to be added to get it to parity with the 
 
 Its entirely playable though, but some systems are still missing or not reproduced 100% faithfully.
 
-## Changes
+## Changelog
 
-The full list of changes is on the project site: https://gitterebi.github.io/Olympus/
+The changelog is on the project site: https://gitterebi.github.io/Olympus/
 
 ## How To Play
 
