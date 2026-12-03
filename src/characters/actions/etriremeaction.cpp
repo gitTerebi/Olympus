@@ -55,11 +55,12 @@ void eTriremeAction::resumeFromSavedState() {
 }
 
 void eTriremeAction::goHome() {
-    const auto c = character();
-    mStage = eTriremeActionStage::home;
-
+    if(!mHome) return;
     const auto tile = mHome->triremeTile();
-    const stdptr<eCharacter> cptr(c);
+    if(!tile) return;
+
+    mStage = eTriremeActionStage::home;
+    const stdptr<eCharacter> cptr(character());
 
     const auto a = e::make_shared<eMoveToAction>(cptr.get());
     a->setStateRelevance(eStateRelevance::terrain);
