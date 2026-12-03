@@ -29,6 +29,7 @@ void ReceiveRequestedResourcesEvent::initialize(
         const eResourceType res,
         const stdsptr<WorldCity> &c) {
     mPostpone = postpone;
+    setResourceType(0, res);
     mResource = res;
     mCity = c;
     mCount = 2*eGiftHelpers::giftCount(mResource);
