@@ -4,6 +4,7 @@
 #include "string-helpers.h"
 #include "engine/eeventdata.h"
 #include "engine/game-board.h"
+#include "fileIO/save-archive.h"
 #include "send-troops-event.h"
 
 TroopsSentEvent::TroopsSentEvent(
@@ -26,6 +27,7 @@ void TroopsSentEvent::trigger() {
     removeArmyEvent();
     removeConquestEvent();
     if(!mCity) return;
+    if(!mRivalCity) return;
 
     const int enemyStr = mRivalCity->troops();
     const int str = mCity->troops() + mForces.strength();
@@ -45,6 +47,11 @@ void TroopsSentEvent::trigger() {
     }
 
     planArmyReturn();
+}
+
+void TroopsSentEvent::serializeFields(SaveArchive& ar) {
+    PlayerConquestEventBase::serializeFields(ar);
+    ar.worldCityField("rivalCity", gameBoard(), mRivalCity);
 }
 
 std::string TroopsSentEvent::longName() const {

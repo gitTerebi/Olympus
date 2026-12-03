@@ -15,6 +15,8 @@ public:
 
     void trigger() override;
     std::string longName() const override;
+protected:
+    void serializeFields(SaveArchive& ar) override;
 private:
     stdsptr<WorldCity> mRivalCity;
 };
